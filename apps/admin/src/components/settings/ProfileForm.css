@@ -1,0 +1,20 @@
+.profile-form {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.profile-form__photo {
+  width: 100%;
+  max-width: 16rem;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--clr-tint);
+  border: 1px solid var(--clr-border-strong);
+}
+
+.profile-form__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}

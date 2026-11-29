@@ -1,0 +1,22 @@
+.rows-editor__list {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.rows-editor__row {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--clr-border);
+}
+
+.rows-editor__fields {
+  display: grid;
+  gap: var(--space-3);
+}
+
+@media (min-width: 48rem) {
+  .rows-editor__fields {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+}

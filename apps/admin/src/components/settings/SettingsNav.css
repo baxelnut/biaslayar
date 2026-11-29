@@ -1,0 +1,11 @@
+.settings-nav .tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.settings-nav .tabs__tab[aria-current="page"] {
+  background-color: var(--clr-ink);
+  border-color: var(--clr-ink);
+  color: var(--clr-canvas);
+}
