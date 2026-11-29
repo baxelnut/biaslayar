@@ -1,0 +1,22 @@
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--clr-accent-2);
+}
+
+.stat__value {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  color: var(--clr-kicker);
+}
+
+.stat__label {
+  font-family: var(--font-control);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--clr-ink-muted);
+}

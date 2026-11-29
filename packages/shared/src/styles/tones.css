@@ -8,7 +8,7 @@
 }
 .tone-gold {
   --_bg: var(--clr-accent-2-soft);
-  --_fg: var(--palette-gold-700);
+  --_fg: var(--clr-kicker);
 }
 .tone-safe {
   --_bg: var(--clr-safe-soft);

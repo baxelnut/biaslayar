@@ -1,5 +1,5 @@
 // Components
-import { PageHeader } from "@biaslayar/components";
+import { PageHeader } from "@/components";
 
 export function App() {
   return (

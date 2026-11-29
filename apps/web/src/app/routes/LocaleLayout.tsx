@@ -1,13 +1,10 @@
 import { Outlet, useLocation } from "react-router-dom";
-// Contexts & Hooks
-import { useToasts } from "@biaslayar/hooks";
-import { useMobileMenu, useScrollToTop } from "@/hooks";
+// Hooks
+import { useMobileMenu, useScrollToTop, useToasts } from "@/hooks";
 // Components
-import { ToastViewport } from "@biaslayar/components";
-import { Footer, Header } from "@/components";
+import { ToastViewport, Footer, Header } from "@/components";
 // Utils
-import { FOOTER_LEGAL, NAV_CTA, NAV_ITEMS } from "@/data/navigation";
-import { SITE } from "@biaslayar/data";
+import { FOOTER_LEGAL, NAV_CTA, NAV_ITEMS, SITE } from "@/data";
 
 export function LocaleLayout() {
   const { pathname } = useLocation();

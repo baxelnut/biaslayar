@@ -1,5 +1,5 @@
 // Components
-import { PageHeader, Seo } from "@biaslayar/components";
+import { PageHeader, Seo } from "@/components";
 
 type PageStubProps = {
   title: string;

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 // Style
 import "./NotFoundPage.css";
 // Components
-import { PageHeader, Section, buttonClass, Seo } from "@biaslayar/components";
+import { PageHeader, Section, buttonClass, Seo } from "@/components";
 
 export function NotFoundPage() {
   return (

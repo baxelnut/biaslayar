@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 // Style
 import "./Footer.css";
 // Components
-import { Container } from "@biaslayar/components";
-import type { NavLinkItem } from "./Header";
+import { Container, type NavLinkItem } from "@/components";
 
 type FooterProps = {
   siteName: string;

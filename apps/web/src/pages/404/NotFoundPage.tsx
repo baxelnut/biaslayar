@@ -2,10 +2,9 @@ import { Link } from "react-router-dom";
 // Style
 import "./NotFoundPage.css";
 // Components
-import { PageHeader, Section, buttonClass } from "@biaslayar/components";
-import { Seo } from "@/components";
+import { Seo, PageHeader, Section, buttonClass } from "@/components";
 
-export function NotFoundPage() {
+export default function NotFoundPage() {
   return (
     <>
       <Seo title="Halaman tidak ditemukan" noindex />

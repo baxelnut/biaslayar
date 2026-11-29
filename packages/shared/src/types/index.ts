@@ -1,3 +1,5 @@
 export * from "./aspiration";
-export * from "./regions";
 export * from "./database";
+export * from "./news";
+export * from "./regions";
+export * from "./settings";

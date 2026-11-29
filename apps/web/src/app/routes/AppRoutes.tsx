@@ -3,14 +3,18 @@ import { Route, Routes } from "react-router-dom";
 import { LocaleLayout } from "./LocaleLayout";
 // Components
 import { PageStub } from "@/components";
-import { NotFoundPage } from "@/pages/404/NotFoundPage";
+// Pages
+import NotFoundPage from "@/pages/404/NotFoundPage";
+import AboutPage from "@/pages/about/AboutPage";
+import ContactPage from "@/pages/contact/ContactPage";
+import HomePage from "@/pages/home/HomePage";
 
 export function AppRoutes() {
   return (
     <Routes>
       <Route element={<LocaleLayout />}>
-        <Route index element={<PageStub title="Beranda" />} />
-        <Route path="profil" element={<PageStub title="Profil" />} />
+        <Route index element={<HomePage />} />
+        <Route path="profil" element={<AboutPage />} />
         <Route
           path="kegiatan"
           element={<PageStub title="Kegiatan dan Berita" />}
@@ -23,7 +27,7 @@ export function AppRoutes() {
           path="aspirasi"
           element={<PageStub title="Sampaikan Aspirasi" />}
         />
-        <Route path="kontak" element={<PageStub title="Kontak" />} />
+        <Route path="kontak" element={<ContactPage />} />
         <Route
           path="kebijakan-privasi"
           element={<PageStub title="Kebijakan Privasi" />}

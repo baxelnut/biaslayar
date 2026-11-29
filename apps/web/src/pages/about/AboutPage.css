@@ -1,0 +1,33 @@
+.about__layout {
+  display: grid;
+  gap: var(--space-10);
+}
+
+.about__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.about__main {
+  min-width: 0;
+}
+
+.about__skeleton {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--measure);
+}
+
+@media (min-width: 60rem) {
+  .about__layout.with-side {
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: var(--space-16);
+  }
+
+  .about__side {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+    align-self: start;
+  }
+}

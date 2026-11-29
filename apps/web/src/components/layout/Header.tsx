@@ -2,9 +2,9 @@ import { Link, NavLink } from "react-router-dom";
 // Style
 import "./Header.css";
 // Components
-import { Container, buttonClass } from "@biaslayar/components";
+import { Container, buttonClass } from "@/components";
 // Utils
-import { cx } from "@biaslayar/lib";
+import { cx } from "@/lib";
 
 export type NavLinkItem = { label: string; to: string };
 
