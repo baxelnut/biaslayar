@@ -1,7 +1,5 @@
 import { Route, Routes } from "react-router-dom";
 import { Outlet } from "react-router";
-// Style
-import "./AppRoutes.css";
 // Components
 import { PageStub } from "@/components";
 import { NotFoundPage } from "@/pages/404/NotFoundPage";

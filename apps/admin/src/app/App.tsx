@@ -1,5 +1,3 @@
-// Style
-import "./App.css";
 // Components
 import { PageHeader } from "@biaslayar/components";
 

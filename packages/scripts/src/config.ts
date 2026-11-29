@@ -26,16 +26,16 @@ loadEnv(resolve(web, ".env"));
 loadEnv(resolve(root, ".env"));
 
 export const SITE = {
-  name: "Bias Layar, S.H.",
+  name: "Bias Layar",
   url: (process.env.VITE_SITE_URL ?? "https://biaslayar.com").replace(
     /\/$/,
     "",
   ),
   locale: "id_ID",
   image: "/og-default.jpg",
-  title: "Bias Layar, S.H. | Anggota DPR RI dan MPR RI Kalimantan Tengah",
+  title: "Bias Layar | Anggota DPR RI dan MPR RI Kalimantan Tengah",
   description:
-    "Situs resmi Bias Layar, S.H., Anggota DPR RI dan MPR RI dari Kalimantan Tengah: profil, kegiatan, dan kanal aspirasi masyarakat.",
+    "Situs resmi Bias Layar, Anggota DPR RI dan MPR RI dari Kalimantan Tengah: profil, kegiatan, dan kanal aspirasi masyarakat.",
 };
 
 export const SUPABASE = {

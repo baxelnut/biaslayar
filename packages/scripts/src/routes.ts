@@ -17,7 +17,7 @@ export const STATIC_ROUTES: ReadonlyArray<RouteEntry> = [
     path: "/profil",
     title: "Profil",
     description:
-      "Profil, latar belakang karier, dan peran Bias Layar, S.H. di DPR RI dan MPR RI.",
+      "Profil, latar belakang karier, dan peran Bias Layar di DPR RI dan MPR RI.",
     changefreq: "monthly",
     priority: 0.8,
   },
@@ -25,7 +25,7 @@ export const STATIC_ROUTES: ReadonlyArray<RouteEntry> = [
     path: "/kegiatan",
     title: "Kegiatan dan Berita",
     description:
-      "Kegiatan, berita, galeri, dan siaran pers Bias Layar, S.H. bersama masyarakat Kalimantan Tengah.",
+      "Kegiatan, berita, galeri, dan siaran pers Bias Layar bersama masyarakat Kalimantan Tengah.",
     changefreq: "daily",
     priority: 0.9,
   },
@@ -40,7 +40,7 @@ export const STATIC_ROUTES: ReadonlyArray<RouteEntry> = [
   {
     path: "/kontak",
     title: "Kontak",
-    description: "Alamat kantor dan kontak media resmi Bias Layar, S.H.",
+    description: "Alamat kantor dan kontak media resmi Bias Layar",
     changefreq: "yearly",
     priority: 0.6,
   },
@@ -48,7 +48,7 @@ export const STATIC_ROUTES: ReadonlyArray<RouteEntry> = [
     path: "/kebijakan-privasi",
     title: "Kebijakan Privasi",
     description:
-      "Kebijakan privasi dan pelindungan data pribadi pada situs resmi Bias Layar, S.H.",
+      "Kebijakan privasi dan pelindungan data pribadi pada situs resmi Bias Layar",
     changefreq: "yearly",
     priority: 0.3,
   },

@@ -1,8 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 // Routes
 import { LocaleLayout } from "./LocaleLayout";
-// Style
-import "./AppRoutes.css";
 // Components
 import { PageStub } from "@/components";
 import { NotFoundPage } from "@/pages/404/NotFoundPage";
