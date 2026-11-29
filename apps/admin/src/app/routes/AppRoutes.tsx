@@ -1,8 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 // Routes
 import { RequireStaff } from ".";
-// Style
-import "./AppRoutes.css";
 // Components
 import { AdminLayout } from "@/components";
 import NotFoundPage from "@/pages/404/NotFoundPage";
