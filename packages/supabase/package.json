@@ -1,0 +1,10 @@
+{
+  "name": "@biaslayar/supabase",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "init": "pnpm dlx supabase init",
+    "link": "pnpm dlx supabase link",
+    "db:push": "pnpm dlx supabase db push"
+  }
+}
