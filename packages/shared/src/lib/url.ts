@@ -7,3 +7,13 @@ export function httpsUrl(value?: string | null) {
     return undefined;
   }
 }
+
+export function mapEmbedUrl(value?: string | null) {
+  const href = httpsUrl(value);
+  if (!href) return undefined;
+  const url = new URL(href);
+  return url.hostname === "www.google.com" &&
+    url.pathname.startsWith("/maps/embed")
+    ? href
+    : undefined;
+}
