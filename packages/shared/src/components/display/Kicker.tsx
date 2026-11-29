@@ -10,12 +10,5 @@ type KickerProps = {
 };
 
 export function Kicker({ className, children }: KickerProps) {
-  return (
-    <p className={cx("kicker", className)}>
-      <span className="kicker__gt" aria-hidden="true">
-        {"> "}
-      </span>
-      {children}
-    </p>
-  );
+  return <p className={cx("kicker", className)}>{children}</p>;
 }
