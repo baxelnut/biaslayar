@@ -1,0 +1,32 @@
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tabs__tab {
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--clr-border-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-control);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--clr-ink);
+  transition:
+    background-color var(--duration-fast) var(--ease-default),
+    color var(--duration-fast) var(--ease-default),
+    border-color var(--duration-fast) var(--ease-default);
+}
+
+.tabs__tab:hover {
+  background-color: var(--clr-tint);
+}
+
+.tabs__tab[aria-pressed="true"] {
+  background-color: var(--clr-ink);
+  border-color: var(--clr-ink);
+  color: var(--clr-canvas);
+}

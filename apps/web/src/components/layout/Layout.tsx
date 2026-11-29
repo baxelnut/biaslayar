@@ -6,7 +6,7 @@ import { ToastViewport, Footer, Header } from "@/components";
 // Utils
 import { FOOTER_LEGAL, NAV_CTA, NAV_ITEMS, SITE } from "@/data";
 
-export function LocaleLayout() {
+export function Layout() {
   const { pathname } = useLocation();
   const menu = useMobileMenu(pathname);
   const { toasts, dismiss } = useToasts();

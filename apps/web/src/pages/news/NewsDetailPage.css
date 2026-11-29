@@ -1,0 +1,38 @@
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.article__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.article__date {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--clr-ink-muted);
+}
+
+.article__cover {
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--clr-tint);
+  border: 1px solid var(--clr-border-strong);
+}
+
+.article__cover img {
+  width: 100%;
+  height: auto;
+}
+
+.article__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

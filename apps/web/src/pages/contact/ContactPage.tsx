@@ -4,8 +4,9 @@ import "./ContactPage.css";
 import { useContact, useSocialLinks } from "@/hooks";
 // Components
 import { PageHeader, Section, SectionHeading, Skeleton } from "@/components";
-import { Alert, EmptyState, InfoCard, buttonClass, Seo } from "@/components";
-import { MapEmbed, SocialLinks } from "./_components";
+import { Alert, EmptyState, InfoCard, buttonClass } from "@/components";
+import { Seo, SocialLinks } from "@/components";
+import { MapEmbed } from "./_components";
 // Utils
 import { compactRows } from "@/lib/rows";
 import { httpsUrl, mailHref, mapEmbedUrl, telHref } from "@/lib/links";

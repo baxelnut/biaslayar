@@ -1,0 +1,8 @@
+.article-body {
+  max-width: none;
+  font-size: var(--font-size-md);
+}
+
+.article-body p {
+  max-width: none;
+}

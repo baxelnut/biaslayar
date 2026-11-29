@@ -8,3 +8,4 @@ export { SectionHeading } from "./SectionHeading";
 export { Stat } from "./Stat";
 export { Timeline, type TimelineItem } from "./Timeline";
 export { Portrait } from "./Portrait";
+export { Pagination } from "./Pagination";
