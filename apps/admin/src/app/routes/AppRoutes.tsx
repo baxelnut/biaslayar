@@ -1,13 +1,17 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 // Routes
-import { RequireStaff } from ".";
+import { RequireStaff } from "./RequireStaff";
 // Components
 import { AdminLayout } from "@/components";
+// Pages
 import NotFoundPage from "@/pages/404/NotFoundPage";
 import HomePage from "@/pages/home/HomePage";
 import LoginPage from "@/pages/auth/LoginPage";
 import NewsEditorPage from "@/pages/news/NewsEditorPage";
 import NewsListPage from "@/pages/news/NewsListPage";
+import PressEditorPage from "@/pages/press/PressEditorPage";
+import PressListPage from "@/pages/press/PressListPage";
+import SettingsPage from "@/pages/settings/SettingsPage";
 // Utils
 import { CONTENT_ROLES } from "@/lib/access";
 
@@ -22,6 +26,14 @@ export function AppRoutes() {
             <Route path="berita" element={<NewsListPage />} />
             <Route path="berita/baru" element={<NewsEditorPage />} />
             <Route path="berita/:id" element={<NewsEditorPage />} />
+            <Route path="siaran-pers" element={<PressListPage />} />
+            <Route path="siaran-pers/baru" element={<PressEditorPage />} />
+            <Route path="siaran-pers/:id" element={<PressEditorPage />} />
+            <Route
+              path="pengaturan"
+              element={<Navigate to="/pengaturan/profil" replace />}
+            />
+            <Route path="pengaturan/:bagian" element={<SettingsPage />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Route>
