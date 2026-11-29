@@ -65,7 +65,7 @@ async function fetchNewsRoutes(): Promise<RouteEntry[]> {
   const { url, anonKey } = SUPABASE;
   if (!url || !anonKey) {
     log.warn(
-      "VITE_SUPABASE_URL atau VITE_SUPABASE_ANON_KEY kosong, rute berita dilewati.",
+      "VITE_SUPABASE_URL atau VITE_SUPABASE_PUBLISHABLE_KEY kosong, rute berita dilewati.",
     );
     return [];
   }

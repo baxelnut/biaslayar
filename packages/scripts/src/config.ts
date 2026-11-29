@@ -40,7 +40,7 @@ export const SITE = {
 
 export const SUPABASE = {
   url: process.env.VITE_SUPABASE_URL,
-  anonKey: process.env.VITE_SUPABASE_ANON_KEY,
+  anonKey: process.env.VITE_SUPABASE_PUBLISHABLE_KEY,
 };
 
 export function escapeText(value: string) {

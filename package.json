@@ -13,6 +13,7 @@
     "sitemap": "pnpm --filter @biaslayar/scripts sitemap",
     "prerender": "pnpm --filter @biaslayar/scripts prerender",
     "types": "pnpm --filter @biaslayar/scripts types",
+    "db:diff": "pnpm --filter @biaslayar/supabase db:diff",
     "db:push": "pnpm --filter @biaslayar/supabase db:push"
   },
   "devDependencies": {
