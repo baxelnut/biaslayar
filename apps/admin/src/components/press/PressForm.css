@@ -1,0 +1,29 @@
+.press-form {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.press-form__row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.press-form__chosen {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--clr-ink-muted);
+}
+
+.press-form__current {
+  width: fit-content;
+  font-family: var(--font-control);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--clr-accent-text);
+}
+
+@media (min-width: 48rem) {
+  .press-form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
