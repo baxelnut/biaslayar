@@ -1,5 +1,5 @@
 // Utils
-import type { StaffRole } from "@biaslayar/types";
+import type { StaffRole } from "@/types";
 
 export type AdminNavItem = {
   label: string;
@@ -16,4 +16,6 @@ export const ADMIN_NAV: ReadonlyArray<AdminNavItem> = [
     roles: ["admin", "editor", "aspirasi"],
   },
   { label: "Berita", to: "/berita", roles: ["admin", "editor"] },
+  { label: "Siaran Pers", to: "/siaran-pers", roles: ["admin", "editor"] },
+  { label: "Pengaturan", to: "/pengaturan", roles: ["admin", "editor"] },
 ];
