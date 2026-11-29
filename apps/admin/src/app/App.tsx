@@ -1,12 +1,13 @@
-// Components
-import { PageHeader } from "@/components";
+import { QueryClientProvider } from "@tanstack/react-query";
+// Routes
+import { AppRouter } from "./routes";
+// Utils
+import { queryClient } from "@/lib";
 
 export function App() {
   return (
-    <PageHeader
-      eyebrow="Admin"
-      title="Dashboard Admin"
-      description="Modul CMS dan kotak masuk aspirasi menyusul."
-    />
+    <QueryClientProvider client={queryClient}>
+      <AppRouter />
+    </QueryClientProvider>
   );
 }

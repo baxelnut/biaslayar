@@ -2,22 +2,20 @@ import { Link } from "react-router-dom";
 // Style
 import "./NotFoundPage.css";
 // Components
-import { PageHeader, Section, buttonClass, Seo } from "@/components";
+import { AdminPage, buttonClass } from "@/components";
 
-export function NotFoundPage() {
+export default function NotFoundPage() {
   return (
-    <>
-      <Seo title="Halaman tidak ditemukan" noindex />
-      <PageHeader
-        eyebrow="Kesalahan 404"
-        title="Halaman tidak ditemukan"
-        description="Alamat yang Anda tuju tidak tersedia atau sudah dipindahkan."
-      />
-      <Section>
+    <AdminPage
+      title="Halaman tidak ditemukan"
+      description="Alamat yang Anda tuju tidak tersedia."
+    >
+      <title>Tidak ditemukan | Admin Bias Layar</title>
+      <div>
         <Link to="/" className={buttonClass()}>
-          Kembali ke Beranda
+          Kembali ke dashboard
         </Link>
-      </Section>
-    </>
+      </div>
+    </AdminPage>
   );
 }

@@ -1,0 +1,23 @@
+.news-table__link {
+  display: block;
+  font-weight: 700;
+  color: var(--clr-ink);
+  text-decoration: none;
+}
+
+.news-table__link:hover {
+  color: var(--clr-accent-text);
+  text-decoration: underline;
+}
+
+.news-table__slug {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--clr-ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.news-table__date {
+  white-space: nowrap;
+}

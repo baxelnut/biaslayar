@@ -1,0 +1,28 @@
+.news-form {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.news-form__row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.news-form__cover {
+  max-width: 24rem;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--clr-tint);
+  border: 1px solid var(--clr-border-strong);
+}
+
+.news-form__cover img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 48rem) {
+  .news-form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,18 @@
+.login {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--page-pad);
+  background-color: var(--clr-band);
+}
+
+.login__panel {
+  display: grid;
+  gap: var(--space-6);
+  width: min(100%, 26rem);
+}
+
+.login__heading {
+  display: grid;
+  gap: var(--space-2);
+}

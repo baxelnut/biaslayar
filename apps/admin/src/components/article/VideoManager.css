@@ -1,0 +1,35 @@
+.video-manager {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.video-manager__form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.video-manager__list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.video-manager__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--clr-border);
+}
+
+.video-manager__info {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.video-manager__url {
+  overflow-wrap: anywhere;
+  color: var(--clr-accent-text);
+}

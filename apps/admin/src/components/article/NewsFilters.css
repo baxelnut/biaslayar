@@ -1,0 +1,25 @@
+.news-filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.news-filters__search {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 28rem;
+}
+
+.news-filters__search .field {
+  flex: 1;
+}
+
+@media (min-width: 48rem) {
+  .news-filters {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}

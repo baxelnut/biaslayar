@@ -1,3 +1,8 @@
+// Utils
+import { httpsUrl } from "@biaslayar/lib";
+
+export { httpsUrl };
+
 const YOUTUBE_HOSTS = new Set([
   "youtube.com",
   "www.youtube.com",
@@ -16,16 +21,6 @@ export function mailHref(email?: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
     ? `mailto:${value}`
     : undefined;
-}
-
-export function httpsUrl(value?: string | null) {
-  if (!value) return undefined;
-  try {
-    const url = new URL(value);
-    return url.protocol === "https:" ? url.toString() : undefined;
-  } catch {
-    return undefined;
-  }
 }
 
 export function mapEmbedUrl(value?: string) {

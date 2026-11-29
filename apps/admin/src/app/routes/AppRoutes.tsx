@@ -1,33 +1,32 @@
 import { Route, Routes } from "react-router-dom";
-import { Outlet } from "react-router";
+// Routes
+import { RequireStaff } from ".";
+// Style
+import "./AppRoutes.css";
 // Components
-import { PageStub } from "@/components";
-import { NotFoundPage } from "@/pages/404/NotFoundPage";
+import { AdminLayout } from "@/components";
+import NotFoundPage from "@/pages/404/NotFoundPage";
+import HomePage from "@/pages/home/HomePage";
+import LoginPage from "@/pages/auth/LoginPage";
+import NewsEditorPage from "@/pages/news/NewsEditorPage";
+import NewsListPage from "@/pages/news/NewsListPage";
+// Utils
+import { CONTENT_ROLES } from "@/lib/access";
 
 export function AppRoutes() {
   return (
     <Routes>
-      <Route element={<Outlet />}>
-        <Route index element={<PageStub title="Beranda" />} />
-        <Route path="profil" element={<PageStub title="Profil" />} />
-        <Route
-          path="kegiatan"
-          element={<PageStub title="Kegiatan dan Berita" />}
-        />
-        <Route
-          path="kegiatan/:slug"
-          element={<PageStub title="Detail Kegiatan" />}
-        />
-        <Route
-          path="aspirasi"
-          element={<PageStub title="Sampaikan Aspirasi" />}
-        />
-        <Route path="kontak" element={<PageStub title="Kontak" />} />
-        <Route
-          path="kebijakan-privasi"
-          element={<PageStub title="Kebijakan Privasi" />}
-        />
-        <Route path="*" element={<NotFoundPage />} />
+      <Route path="masuk" element={<LoginPage />} />
+      <Route element={<RequireStaff />}>
+        <Route element={<AdminLayout />}>
+          <Route index element={<HomePage />} />
+          <Route element={<RequireStaff roles={CONTENT_ROLES} />}>
+            <Route path="berita" element={<NewsListPage />} />
+            <Route path="berita/baru" element={<NewsEditorPage />} />
+            <Route path="berita/:id" element={<NewsEditorPage />} />
+          </Route>
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
       </Route>
     </Routes>
   );

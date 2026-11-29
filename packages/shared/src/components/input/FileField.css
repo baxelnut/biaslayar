@@ -1,0 +1,24 @@
+.input.file {
+  padding: var(--space-2);
+  cursor: pointer;
+}
+
+.input.file::file-selector-button {
+  margin-right: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  background-color: transparent;
+  border: 1px solid var(--clr-ink);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-control);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--clr-ink);
+  cursor: pointer;
+}
+
+.input.file::file-selector-button:hover {
+  background-color: var(--clr-ink);
+  color: var(--clr-canvas);
+}
