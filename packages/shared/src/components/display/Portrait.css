@@ -7,7 +7,7 @@
 }
 
 .portrait__frame {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4/ 5;
   overflow: hidden;
   background-color: var(--clr-tint);
   border: 1px solid var(--clr-border-strong);

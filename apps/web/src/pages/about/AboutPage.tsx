@@ -11,6 +11,8 @@ import type { InfoRow, TimelineItem } from "@/components";
 import { SITE } from "@/data";
 import { cx, publicUrl, toParagraphs } from "@/lib";
 import type { ProfileSettings } from "@/types";
+// Assets
+import { Profil } from "@/assets";
 
 export default function AboutPage() {
   const { data, isPending, isError } = useProfile();
@@ -20,7 +22,7 @@ export default function AboutPage() {
   const paragraphs = toParagraphs(profile.biography);
   const photo = profile.photo_path
     ? publicUrl("media", profile.photo_path)
-    : undefined;
+    : Profil.BL_Palm;
   const facts: InfoRow[] = (profile.facts ?? []).map((fact) => ({
     label: fact.label,
     value: fact.value,
@@ -69,6 +71,7 @@ export default function AboutPage() {
           )}
           <div className="about__main">
             <SectionHeading eyebrow="Biografi" title="Latar belakang" />
+
             {isPending ? (
               <div className="about__skeleton">
                 <Skeleton height="1.25rem" />

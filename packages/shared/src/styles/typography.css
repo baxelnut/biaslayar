@@ -72,7 +72,7 @@ code {
 }
 
 .lede {
-  font-size: var(--font-size-md);
+  font-size: var(--font-size-sm);
   color: var(--clr-ink-soft);
 }
 

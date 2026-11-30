@@ -11,7 +11,7 @@ type SpinnerProps = {
 
 export function Spinner({
   size = "md",
-  label = "Memuat...",
+  label = "Memuat",
   className,
 }: SpinnerProps) {
   return (
