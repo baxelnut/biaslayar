@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 // Utils
 import { SITE } from "@biaslayar/data";
@@ -23,6 +24,12 @@ export function Seo({
   const fullTitle = title ? `${title} | ${SITE.fullName}` : SITE.defaultTitle;
   const url = new URL(path ?? pathname, SITE.url).toString();
   const imageUrl = new URL(image, SITE.url).toString();
+
+  useEffect(() => {
+    document.head
+      .querySelectorAll("[data-static-seo]")
+      .forEach((node) => node.remove());
+  }, []);
 
   return (
     <>

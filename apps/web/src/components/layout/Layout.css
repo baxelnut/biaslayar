@@ -1,0 +1,5 @@
+.page-loading {
+  display: grid;
+  place-items: center;
+  min-height: 50dvh;
+}

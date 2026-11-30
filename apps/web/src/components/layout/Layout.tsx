@@ -1,10 +1,14 @@
+import { Suspense } from "react";
 import { Outlet, useLocation } from "react-router-dom";
+// Style
+import "./Layout.css";
 // Hooks
-import { useMobileMenu, useScrollToTop, useToasts } from "@/hooks";
+import { useToasts, useMobileMenu, useScrollToTop } from "@/hooks";
 // Components
-import { ToastViewport, Footer, Header } from "@/components";
+import { ErrorBoundary, Spinner, ToastViewport } from "@/components";
+import { Footer, Header } from "@/components";
 // Utils
-import { FOOTER_LEGAL, NAV_CTA, NAV_ITEMS, SITE } from "@/data";
+import { SITE, FOOTER_LEGAL, NAV_CTA, NAV_ITEMS } from "@/data";
 
 export function Layout() {
   const { pathname } = useLocation();
@@ -27,7 +31,17 @@ export function Layout() {
         onCloseMenu={menu.close}
       />
       <main id="main" className="page" tabIndex={-1}>
-        <Outlet />
+        <ErrorBoundary resetKey={pathname}>
+          <Suspense
+            fallback={
+              <div className="page-loading">
+                <Spinner label="Memuat halaman" />
+              </div>
+            }
+          >
+            <Outlet />
+          </Suspense>
+        </ErrorBoundary>
       </main>
       <Footer
         siteName={SITE.fullName}

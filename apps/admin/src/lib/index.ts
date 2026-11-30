@@ -7,6 +7,7 @@ export * from "./csv";
 export * from "./datetime";
 export * from "./errors";
 export * from "./ids";
+export * from "./image";
 export * from "./news";
 export * from "./press";
 export * from "./profile";

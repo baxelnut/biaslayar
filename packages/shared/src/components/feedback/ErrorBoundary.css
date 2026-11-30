@@ -1,0 +1,7 @@
+.error-boundary {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 36rem;
+  margin: var(--space-16) auto;
+  padding-inline: var(--page-pad);
+}

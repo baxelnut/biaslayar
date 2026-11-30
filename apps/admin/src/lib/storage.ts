@@ -1,4 +1,5 @@
 // Utils
+import { optimizeImage } from "@/lib/image";
 import { supabase } from "@/lib/supabase";
 
 export const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp,image/avif";
@@ -33,13 +34,17 @@ export function validatePdfFile(file: File) {
 }
 
 export async function uploadImage(file: File, folder: string) {
-  const extension = IMAGE_EXTENSIONS[file.type];
+  const prepared = await optimizeImage(file);
+  const extension = IMAGE_EXTENSIONS[prepared.type];
   if (!extension) throw new Error("Format gambar tidak didukung.");
 
   const path = `${folder}/${crypto.randomUUID()}.${extension}`;
   const { error } = await supabase.storage
     .from("media")
-    .upload(path, file, { contentType: file.type, cacheControl: "31536000" });
+    .upload(path, prepared, {
+      contentType: prepared.type,
+      cacheControl: "31536000",
+    });
 
   if (error) throw error;
   return path;

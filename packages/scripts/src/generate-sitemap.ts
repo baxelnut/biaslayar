@@ -27,6 +27,7 @@ async function main() {
   const robots = [
     `User-agent: *`,
     `Allow: /`,
+    `Disallow: /aspirasi/lacak`,
     ``,
     `Sitemap: ${SITE.url}/sitemap.xml`,
     ``,

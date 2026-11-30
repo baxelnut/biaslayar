@@ -1,16 +1,46 @@
+import { lazy } from "react";
 import { Route, Routes } from "react-router-dom";
 // Components
 import { Layout } from "@/components";
 // Pages
 import NotFoundPage from "@/pages/404/NotFoundPage";
-import AboutPage from "@/pages/about/AboutPage";
-import AspirationPage from "@/pages/aspiration/AspirationPage";
-import TrackPage from "@/pages/aspiration/TrackPage";
-import ContactPage from "@/pages/contact/ContactPage";
 import HomePage from "@/pages/home/HomePage";
-import NewsDetailPage from "@/pages/news/NewsDetailPage";
-import NewsListPage from "@/pages/news/NewsListPage";
-import PrivacyPage from "@/pages/privacy/PrivacyPage";
+
+const AboutPage = lazy(() =>
+  import("@/pages/about/AboutPage").then((module) => ({
+    default: module.default,
+  })),
+);
+const AspirationPage = lazy(() =>
+  import("@/pages/aspiration/AspirationPage").then((module) => ({
+    default: module.default,
+  })),
+);
+const TrackPage = lazy(() =>
+  import("@/pages/aspiration/TrackPage").then((module) => ({
+    default: module.default,
+  })),
+);
+const ContactPage = lazy(() =>
+  import("@/pages/contact/ContactPage").then((module) => ({
+    default: module.default,
+  })),
+);
+const NewsDetailPage = lazy(() =>
+  import("@/pages/news/NewsDetailPage").then((module) => ({
+    default: module.default,
+  })),
+);
+const NewsListPage = lazy(() =>
+  import("@/pages/news/NewsListPage").then((module) => ({
+    default: module.default,
+  })),
+);
+const PrivacyPage = lazy(() =>
+  import("@/pages/privacy/PrivacyPage").then((module) => ({
+    default: module.default,
+  })),
+);
 
 export function AppRoutes() {
   return (

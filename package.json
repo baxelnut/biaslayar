@@ -10,6 +10,7 @@
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "lint": "oxlint",
+    "check": "pnpm typecheck && pnpm lint && pnpm build",
     "sitemap": "pnpm --filter @biaslayar/scripts sitemap",
     "prerender": "pnpm --filter @biaslayar/scripts prerender",
     "types": "pnpm --filter @biaslayar/scripts types",

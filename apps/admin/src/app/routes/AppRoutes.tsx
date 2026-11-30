@@ -1,3 +1,4 @@
+import { lazy } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 // Routes
 import { RequireStaff } from "./RequireStaff";
@@ -5,17 +6,46 @@ import { RequireStaff } from "./RequireStaff";
 import { AdminLayout } from "@/components";
 // Pages
 import NotFoundPage from "@/pages/404/NotFoundPage";
-import AspirationDetailPage from "@/pages/aspiration/AspirationDetailPage";
-import AspirationListPage from "@/pages/aspiration/AspirationListPage";
 import HomePage from "@/pages/home/HomePage";
 import LoginPage from "@/pages/auth/LoginPage";
-import NewsEditorPage from "@/pages/news/NewsEditorPage";
-import NewsListPage from "@/pages/news/NewsListPage";
-import PressEditorPage from "@/pages/press/PressEditorPage";
-import PressListPage from "@/pages/press/PressListPage";
-import SettingsPage from "@/pages/settings/SettingsPage";
 // Utils
 import { ASPIRATION_ROLES, CONTENT_ROLES } from "@/lib/access";
+
+const AspirationDetailPage = lazy(() =>
+  import("@/pages/aspiration/AspirationDetailPage").then((module) => ({
+    default: module.default,
+  })),
+);
+const AspirationListPage = lazy(() =>
+  import("@/pages/aspiration/AspirationListPage").then((module) => ({
+    default: module.default,
+  })),
+);
+const NewsEditorPage = lazy(() =>
+  import("@/pages/news/NewsEditorPage").then((module) => ({
+    default: module.default,
+  })),
+);
+const NewsListPage = lazy(() =>
+  import("@/pages/news/NewsListPage").then((module) => ({
+    default: module.default,
+  })),
+);
+const PressEditorPage = lazy(() =>
+  import("@/pages/press/PressEditorPage").then((module) => ({
+    default: module.default,
+  })),
+);
+const PressListPage = lazy(() =>
+  import("@/pages/press/PressListPage").then((module) => ({
+    default: module.default,
+  })),
+);
+const SettingsPage = lazy(() =>
+  import("@/pages/settings/SettingsPage").then((module) => ({
+    default: module.default,
+  })),
+);
 
 export function AppRoutes() {
   return (

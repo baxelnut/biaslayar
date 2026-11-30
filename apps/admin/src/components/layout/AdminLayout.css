@@ -1,3 +1,9 @@
 .app > .page.admin {
   gap: 0;
 }
+
+.page-loading {
+  display: grid;
+  place-items: center;
+  min-height: 50dvh;
+}
