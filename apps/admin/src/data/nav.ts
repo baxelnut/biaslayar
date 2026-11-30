@@ -15,6 +15,7 @@ export const ADMIN_NAV: ReadonlyArray<AdminNavItem> = [
     end: true,
     roles: ["admin", "editor", "aspirasi"],
   },
+  { label: "Aspirasi", to: "/aspirasi", roles: ["admin", "aspirasi"] },
   { label: "Berita", to: "/berita", roles: ["admin", "editor"] },
   { label: "Siaran Pers", to: "/siaran-pers", roles: ["admin", "editor"] },
   { label: "Pengaturan", to: "/pengaturan", roles: ["admin", "editor"] },

@@ -15,8 +15,11 @@ export function describeError(error: unknown) {
 
   if (code === "23505")
     return "Data dengan nilai yang sama sudah ada. Ubah slug atau judulnya.";
-  if (code === "42501" || code === "PGRST301")
+  if (code === "42501" || code === "PGRST301" || message === "forbidden") {
     return "Anda tidak memiliki izin untuk tindakan ini.";
+  }
+  if (message === "not_found")
+    return "Data tidak ditemukan atau sudah dihapus.";
   if (
     code === "invalid_credentials" ||
     message === "Invalid login credentials"

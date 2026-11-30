@@ -1,0 +1,12 @@
+.aspiration-summary {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.aspiration-summary__message {
+  max-width: none;
+  font-size: var(--font-size-md);
+  color: var(--clr-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

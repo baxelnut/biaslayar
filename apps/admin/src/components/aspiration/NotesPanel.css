@@ -1,0 +1,31 @@
+.notes-panel__list {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.notes-panel__item {
+  display: grid;
+  gap: var(--space-1);
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--clr-accent-2);
+}
+
+.notes-panel__meta {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--clr-ink-muted);
+}
+
+.notes-panel__text {
+  max-width: none;
+  color: var(--clr-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.notes-panel__form {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--clr-border);
+}

@@ -1,0 +1,22 @@
+.aspiration-table__code {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--clr-ink);
+  text-decoration: none;
+}
+
+.aspiration-table__code:hover {
+  color: var(--clr-accent-text);
+  text-decoration: underline;
+}
+
+.aspiration-table__sub {
+  display: block;
+  font-size: var(--font-size-xs);
+  color: var(--clr-ink-muted);
+}
+
+.aspiration-table__date {
+  white-space: nowrap;
+}

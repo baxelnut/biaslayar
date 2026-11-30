@@ -1,0 +1,24 @@
+.aspiration-detail__layout {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.aspiration-detail__main,
+.aspiration-detail__side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+@media (min-width: 64rem) {
+  .aspiration-detail__layout {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+
+  .aspiration-detail__side {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+    align-self: start;
+  }
+}

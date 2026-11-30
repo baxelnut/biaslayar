@@ -5,6 +5,8 @@ import { RequireStaff } from "./RequireStaff";
 import { AdminLayout } from "@/components";
 // Pages
 import NotFoundPage from "@/pages/404/NotFoundPage";
+import AspirationDetailPage from "@/pages/aspiration/AspirationDetailPage";
+import AspirationListPage from "@/pages/aspiration/AspirationListPage";
 import HomePage from "@/pages/home/HomePage";
 import LoginPage from "@/pages/auth/LoginPage";
 import NewsEditorPage from "@/pages/news/NewsEditorPage";
@@ -13,7 +15,7 @@ import PressEditorPage from "@/pages/press/PressEditorPage";
 import PressListPage from "@/pages/press/PressListPage";
 import SettingsPage from "@/pages/settings/SettingsPage";
 // Utils
-import { CONTENT_ROLES } from "@/lib/access";
+import { ASPIRATION_ROLES, CONTENT_ROLES } from "@/lib/access";
 
 export function AppRoutes() {
   return (
@@ -22,6 +24,10 @@ export function AppRoutes() {
       <Route element={<RequireStaff />}>
         <Route element={<AdminLayout />}>
           <Route index element={<HomePage />} />
+          <Route element={<RequireStaff roles={ASPIRATION_ROLES} />}>
+            <Route path="aspirasi" element={<AspirationListPage />} />
+            <Route path="aspirasi/:id" element={<AspirationDetailPage />} />
+          </Route>
           <Route element={<RequireStaff roles={CONTENT_ROLES} />}>
             <Route path="berita" element={<NewsListPage />} />
             <Route path="berita/baru" element={<NewsEditorPage />} />
