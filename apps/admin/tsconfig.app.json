@@ -14,5 +14,5 @@
       "@biaslayar/types": ["../../packages/shared/src/types/index.ts"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "../../packages/shared/src/hooks/useFormDraft.ts"]
 }

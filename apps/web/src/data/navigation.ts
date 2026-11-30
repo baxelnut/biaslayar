@@ -12,5 +12,6 @@ export const NAV_CTA = {
 } as const;
 
 export const FOOTER_LEGAL = [
+  { label: "Lacak Aspirasi", to: "/aspirasi/lacak" },
   { label: "Kebijakan Privasi", to: "/kebijakan-privasi" },
 ] as const;

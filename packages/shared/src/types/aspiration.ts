@@ -1,3 +1,5 @@
+import type { Tone } from "@biaslayar/lib";
+
 export const ASPIRATION_STATUSES = [
   "diterima",
   "diteruskan",
@@ -12,4 +14,11 @@ export const ASPIRATION_STATUS_LABEL: Record<AspirationStatus, string> = {
   diteruskan: "Diteruskan",
   ditindaklanjuti: "Ditindaklanjuti",
   selesai: "Selesai",
+};
+
+export const ASPIRATION_STATUS_TONE: Record<AspirationStatus, Tone> = {
+  diterima: "info",
+  diteruskan: "gold",
+  ditindaklanjuti: "warning",
+  selesai: "safe",
 };

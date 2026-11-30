@@ -1,0 +1,39 @@
+.aspiration__layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.aspiration__main,
+.aspiration__form {
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.aspiration__side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-6);
+}
+
+.aspiration__track {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px dashed var(--clr-border-strong);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 60rem) {
+  .aspiration__layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+
+  .aspiration__side {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+    align-self: start;
+  }
+}

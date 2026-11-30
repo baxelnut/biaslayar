@@ -1,0 +1,12 @@
+.aspiration-success__code {
+  width: fit-content;
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--clr-tint);
+  border-left: 4px solid var(--clr-accent-2);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  color: var(--clr-ink);
+  user-select: all;
+}

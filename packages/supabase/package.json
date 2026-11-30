@@ -6,6 +6,8 @@
     "init": "pnpm dlx supabase init",
     "link": "pnpm dlx supabase link",
     "db:diff": "pnpm dlx supabase db push --remote --dry-run",
-    "db:push": "pnpm dlx supabase db push --remote"
+    "db:push": "pnpm dlx supabase db push --remote",
+    "fn:deploy": "pnpm dlx supabase functions deploy submit-aspiration --no-verify-jwt",
+    "fn:secrets": "pnpm dlx supabase secrets set --env-file .env.functions"
   }
 }

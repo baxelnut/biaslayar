@@ -1,0 +1,20 @@
+.aspiration-form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.aspiration-form__row {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.aspiration-form__link {
+  color: var(--clr-accent-text);
+  text-decoration: underline;
+}
+
+@media (min-width: 48rem) {
+  .aspiration-form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

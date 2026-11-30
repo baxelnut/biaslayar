@@ -14,7 +14,9 @@
     "prerender": "pnpm --filter @biaslayar/scripts prerender",
     "types": "pnpm --filter @biaslayar/scripts types",
     "db:diff": "pnpm --filter @biaslayar/supabase db:diff",
-    "db:push": "pnpm --filter @biaslayar/supabase db:push"
+    "db:push": "pnpm --filter @biaslayar/supabase db:push",
+    "fn:deploy": "pnpm --filter @biaslayar/supabase fn:deploy",
+    "fn:secrets": "pnpm --filter @biaslayar/supabase fn:secrets"
   },
   "devDependencies": {
     "oxlint": "^1.0.0",

@@ -41,6 +41,7 @@ out
 .env.production.local
 .env.staging
 .env.staging.local
+.env.functions
 !.env.example
 
 # SUPABASE LOCAL
