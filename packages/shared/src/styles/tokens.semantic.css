@@ -6,7 +6,7 @@
   --clr-surface: var(--palette-parchment-50);
   --clr-surface-raised: var(--palette-white);
   --clr-tint: var(--palette-parchment-200);
-  --clr-field: var(--palette-parchment-100);
+  --clr-field: var(--palette-white);
   --clr-border: rgba(var(--palette-charcoal-900-rgb), 0.14);
   --clr-border-strong: rgba(var(--palette-charcoal-900-rgb), 0.4);
   --clr-field-border: var(--palette-slate-500);
@@ -65,7 +65,7 @@
   --leading-relaxed: 1.7;
   --tracking-tight: 0;
   --tracking-normal: 0.01em;
-  --tracking-wider: 0.06em;
+  --tracking-wider: 0.14em;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -133,6 +133,8 @@ html[data-perf="lite"] {
   --clr-ink: var(--palette-parchment-100);
   --clr-ink-soft: var(--palette-slate-100);
   --clr-ink-muted: var(--palette-slate-300);
+  --clr-field: var(--palette-charcoal-800);
+  --clr-field-border: var(--palette-slate-300);
   --clr-border: rgba(var(--palette-parchment-100-rgb), 0.16);
   --clr-border-strong: rgba(var(--palette-parchment-100-rgb), 0.4);
   --clr-kicker: var(--palette-gold-500);

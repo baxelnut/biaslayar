@@ -77,9 +77,9 @@ code {
 }
 
 .kicker {
-  font-family: var(--font-mono);
+  font-family: var(--font-control);
   font-size: var(--font-size-xs);
-  font-weight: 600;
+  font-weight: 800;
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
   color: var(--clr-kicker);
@@ -90,9 +90,9 @@ code {
   align-items: center;
   width: fit-content;
   padding: var(--space-1) var(--space-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-control);
   font-size: var(--font-size-xs);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
