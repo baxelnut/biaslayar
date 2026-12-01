@@ -37,16 +37,33 @@ export function Card({
 }
 
 type CardMediaProps = {
-  src: string;
-  alt: string;
+  src?: string | null;
+  alt?: string;
   ratio?: string;
+  fallback?: ReactNode;
+  children?: ReactNode;
 };
 
-export function CardMedia({ src, alt, ratio }: CardMediaProps) {
+export function CardMedia({
+  src,
+  alt = "",
+  ratio,
+  fallback,
+  children,
+}: CardMediaProps) {
   const style = ratio ? ({ "--ratio": ratio } as CSSProperties) : undefined;
+
   return (
-    <div className="card__media" style={style}>
-      <img src={src} alt={alt} loading="lazy" decoding="async" />
+    <div
+      className={cx("card__media", children ? "with-overlay" : "")}
+      style={style}
+    >
+      {src ? (
+        <img src={src} alt={alt} loading="lazy" decoding="async" />
+      ) : (
+        fallback
+      )}
+      {children}
     </div>
   );
 }

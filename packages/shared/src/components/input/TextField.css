@@ -1,0 +1,7 @@
+.input-wrap {
+  position: relative;
+}
+
+.input.has-toggle {
+  padding-right: 3.25rem;
+}

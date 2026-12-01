@@ -1,32 +1,49 @@
 .btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--clr-ink);
+  --btn-border: transparent;
+  --btn-sweep: var(--clr-ink);
+  --btn-fg-hover: var(--clr-canvas);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
   min-height: 2.75rem;
   padding: 0 var(--space-6);
-  border: 1px solid transparent;
-  border-radius: var(--radius-sm);
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 1.5px solid var(--btn-border);
+  border-radius: var(--radius-none);
   font-family: var(--font-control);
   font-size: var(--font-size-sm);
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
   text-decoration: none;
   white-space: nowrap;
   transition:
-    background-color var(--duration-fast) var(--ease-default),
-    color var(--duration-fast) var(--ease-default),
-    border-color var(--duration-fast) var(--ease-default),
-    box-shadow var(--duration-base) var(--ease-default),
-    translate var(--duration-base) var(--ease-out),
+    color var(--duration-base) var(--ease-default),
     transform var(--duration-fast) var(--ease-default);
 }
 
-.btn:not(.ghost):hover:not(:disabled) {
-  translate: 0 -1px;
-  box-shadow: var(--shadow-sm);
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--btn-sweep);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.btn:hover {
+  color: var(--btn-fg);
 }
 
 .btn:active:not(:disabled) {
@@ -54,36 +71,55 @@
 }
 
 .btn.primary {
-  background-color: var(--clr-accent);
-  color: var(--clr-accent-ink);
-}
-.btn.primary:hover:not(:disabled) {
-  background-color: var(--clr-accent-hover);
-  color: var(--clr-accent-ink);
+  --btn-bg: var(--clr-accent);
+  --btn-fg: var(--clr-accent-ink);
+  --btn-border: var(--clr-accent);
+  --btn-sweep: var(--clr-accent-2);
+  --btn-fg-hover: var(--clr-accent-2-ink);
 }
 
 .btn.secondary {
-  border-color: var(--clr-ink);
-  color: var(--clr-ink);
-}
-.btn.secondary:hover:not(:disabled) {
-  background-color: var(--clr-ink);
-  color: var(--clr-canvas);
+  --btn-border: var(--clr-ink);
 }
 
 .btn.ghost {
-  color: var(--clr-ink);
+  --btn-fg-hover: var(--clr-ink);
 }
-.btn.ghost:hover:not(:disabled) {
-  background-color: var(--clr-tint);
-  color: var(--clr-ink);
+
+.btn.ghost::before {
+  inset: auto 0 0 0;
+  height: 3px;
+  background-color: var(--clr-accent);
 }
 
 .btn.inverse {
-  border-color: var(--palette-parchment-100);
-  color: var(--palette-parchment-100);
+  --btn-fg: var(--palette-parchment-100);
+  --btn-border: var(--palette-parchment-100);
+  --btn-sweep: var(--palette-parchment-100);
+  --btn-fg-hover: var(--palette-charcoal-900);
 }
-.btn.inverse:hover:not(:disabled) {
-  background-color: var(--palette-parchment-100);
-  color: var(--palette-charcoal-900);
+
+.btn.arrow::after {
+  content: "";
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon-arrow) center / contain no-repeat;
+  mask: var(--icon-arrow) center / contain no-repeat;
+  transition: translate var(--duration-base) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .btn:hover:not(:disabled) {
+    color: var(--btn-fg-hover);
+  }
+
+  .btn:hover:not(:disabled)::before {
+    transform: scaleX(1);
+  }
+
+  .btn.arrow:hover:not(:disabled)::after {
+    translate: 4px 0;
+  }
 }

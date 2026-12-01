@@ -4,10 +4,31 @@
 }
 
 .field__label {
-  font-family: var(--font-control);
-  font-size: var(--font-size-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
   font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
   color: var(--clr-ink);
+}
+
+.field__label::before {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  background-color: var(--clr-accent-2);
+  transition:
+    background-color var(--duration-base) var(--ease-default),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.field:focus-within .field__label::before {
+  background-color: var(--clr-accent);
+  transform: rotate(45deg) scale(1.25);
 }
 
 .field__required {

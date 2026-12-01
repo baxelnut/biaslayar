@@ -13,6 +13,7 @@ type ButtonClassOptions = {
   variant?: ButtonVariant;
   size?: ButtonSize;
   block?: boolean;
+  arrow?: boolean;
   className?: string;
 };
 
@@ -20,9 +21,17 @@ export function buttonClass({
   variant = "primary",
   size = "md",
   block,
+  arrow,
   className,
 }: ButtonClassOptions = {}) {
-  return cx("btn", variant, size !== "md" && size, block && "block", className);
+  return cx(
+    "btn",
+    variant,
+    size !== "md" && size,
+    block && "block",
+    arrow && "arrow",
+    className,
+  );
 }
 
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
@@ -34,6 +43,7 @@ export function Button({
   variant,
   size,
   block,
+  arrow,
   className,
   loading,
   disabled,
@@ -44,7 +54,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={buttonClass({ variant, size, block, className })}
+      className={buttonClass({ variant, size, block, arrow, className })}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       {...rest}

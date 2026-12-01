@@ -5,7 +5,7 @@ import "./NewsCard.css";
 import { Badge, Skeleton } from "@biaslayar/components";
 import { Card, CardBody, CardMedia } from "@biaslayar/components";
 // Utils
-import { formatDate } from "@biaslayar/lib";
+import { formatDate, formatDateParts } from "@biaslayar/lib";
 import { NEWS_KIND_LABEL, type NewsSummary } from "@biaslayar/types";
 
 type NewsCardProps = {
@@ -13,16 +13,32 @@ type NewsCardProps = {
 };
 
 export function NewsCard({ item }: NewsCardProps) {
+  const stamp = formatDateParts(item.publishedAt);
+
   return (
     <Card as="article" interactive reveal className="news-card">
-      {item.coverUrl && (
-        <CardMedia src={item.coverUrl} alt={item.coverAlt ?? ""} />
-      )}
+      <CardMedia
+        src={item.coverUrl}
+        alt={item.coverAlt ?? ""}
+        fallback={
+          <div className="news-card__art" aria-hidden="true">
+            <span className="news-card__art-label">
+              {NEWS_KIND_LABEL[item.kind]}
+            </span>
+          </div>
+        }
+      >
+        <Badge className="news-card__tag">
+          {item.categoryName ?? NEWS_KIND_LABEL[item.kind]}
+        </Badge>
+        <div className="news-card__stamp" aria-hidden="true">
+          <span className="news-card__day">{stamp.day}</span>
+          <span className="news-card__month">{stamp.month}</span>
+        </div>
+      </CardMedia>
       <CardBody>
         <div className="news-card__meta">
-          <Badge tone="gold">
-            {item.categoryName ?? NEWS_KIND_LABEL[item.kind]}
-          </Badge>
+          <span className="news-card__kind">{NEWS_KIND_LABEL[item.kind]}</span>
           <time className="news-card__date" dateTime={item.publishedAt}>
             {formatDate(item.publishedAt)}
           </time>
@@ -33,6 +49,9 @@ export function NewsCard({ item }: NewsCardProps) {
           </Link>
         </h3>
         {item.summary && <p className="news-card__summary">{item.summary}</p>}
+        <span className="news-card__more" aria-hidden="true">
+          Baca selengkapnya
+        </span>
       </CardBody>
     </Card>
   );
