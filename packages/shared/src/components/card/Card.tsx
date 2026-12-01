@@ -1,12 +1,16 @@
 import type { CSSProperties, ReactNode } from "react";
 // Style
 import "./Card.css";
+// Components
+import { Reveal } from "@biaslayar/components";
 // Utils
 import { cx } from "@biaslayar/lib";
 
 type CardProps = {
   as?: "div" | "article" | "li";
   interactive?: boolean;
+  reveal?: boolean;
+  delay?: number;
   className?: string;
   children: ReactNode;
 };
@@ -14,14 +18,22 @@ type CardProps = {
 export function Card({
   as: Tag = "div",
   interactive,
+  reveal,
+  delay,
   className,
   children,
 }: CardProps) {
-  return (
-    <Tag className={cx("card", interactive && "interactive", className)}>
-      {children}
-    </Tag>
-  );
+  const classes = cx("card", interactive && "interactive", className);
+
+  if (reveal) {
+    return (
+      <Reveal as={Tag} delay={delay} className={classes}>
+        {children}
+      </Reveal>
+    );
+  }
+
+  return <Tag className={classes}>{children}</Tag>;
 }
 
 type CardMediaProps = {

@@ -1,9 +1,29 @@
 .anim-fade-in {
   animation: fade-in var(--duration-slow) var(--ease-out) both;
-  animation-delay: var(--delay, 0ms);
+  animation-delay: calc(var(--delay, 0ms) * var(--motion-scale));
 }
 
 .anim-fade-up {
   animation: fade-up var(--duration-slow) var(--ease-out) both;
-  animation-delay: var(--delay, 0ms);
+  animation-delay: calc(var(--delay, 0ms) * var(--motion-scale));
+}
+
+.anim-fade-left {
+  animation: fade-left var(--duration-slower) var(--ease-out) both;
+  animation-delay: calc(var(--delay, 0ms) * var(--motion-scale));
+}
+
+.grid-2 > .reveal:nth-child(2n),
+.grid-3 > .reveal:nth-child(3n + 2),
+.grid-4 > .reveal:nth-child(4n + 2) {
+  --delay: 70ms;
+}
+
+.grid-3 > .reveal:nth-child(3n),
+.grid-4 > .reveal:nth-child(4n + 3) {
+  --delay: 140ms;
+}
+
+.grid-4 > .reveal:nth-child(4n) {
+  --delay: 210ms;
 }

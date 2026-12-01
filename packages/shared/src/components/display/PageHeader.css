@@ -3,3 +3,16 @@
   background-color: var(--clr-band);
   border-bottom: 3px solid var(--clr-accent);
 }
+
+.page-header .stack > * {
+  animation: fade-up var(--duration-slower) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 80ms * var(--motion-scale));
+}
+
+.page-header .stack > :nth-child(2) {
+  --i: 1;
+}
+
+.page-header .stack > :nth-child(3) {
+  --i: 2;
+}

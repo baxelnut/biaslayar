@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 // Style
 import "./CtaBand.css";
 // Components
-import { Kicker, Section } from "@biaslayar/components";
+import { Kicker, Section, Reveal } from "@biaslayar/components";
 // Utils
 import { cx } from "@biaslayar/lib";
 
@@ -23,14 +23,14 @@ export function CtaBand({
 }: CtaBandProps) {
   return (
     <Section tone="dark" className={cx("cta-band", className)}>
-      <div className="cta-band__inner">
+      <Reveal className="cta-band__inner">
         <div className="cta-band__copy">
           {kicker && <Kicker>{kicker}</Kicker>}
           <h2>{title}</h2>
           {description && <p className="lede">{description}</p>}
         </div>
         <div className="cta-band__action">{action}</div>
-      </div>
+      </Reveal>
     </Section>
   );
 }

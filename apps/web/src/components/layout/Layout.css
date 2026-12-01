@@ -1,3 +1,7 @@
+.page-enter {
+  animation: fade-in var(--duration-slow) var(--ease-out);
+}
+
 .page-loading {
   display: grid;
   place-items: center;

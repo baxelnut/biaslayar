@@ -1,0 +1,33 @@
+.reveal {
+  opacity: 0;
+}
+
+.reveal.in {
+  opacity: 1;
+  animation: reveal-up var(--duration-slower) var(--ease-out) backwards;
+  animation-delay: calc(var(--delay, 0ms) * var(--motion-scale));
+}
+
+.page.admin .reveal {
+  opacity: 1;
+}
+
+.page.admin .reveal.in {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+  }
+
+  .reveal.in {
+    animation: none;
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+  }
+}

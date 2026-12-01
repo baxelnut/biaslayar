@@ -2,9 +2,9 @@ import { Link, NavLink } from "react-router-dom";
 // Style
 import "./Header.css";
 // Components
-import { Container, buttonClass } from "@/components";
+import { Container, buttonClass } from "@biaslayar/components";
 // Utils
-import { cx } from "@/lib";
+import { cx } from "@biaslayar/lib";
 
 export type NavLinkItem = { label: string; to: string };
 
@@ -14,6 +14,7 @@ type HeaderProps = {
   items: ReadonlyArray<NavLinkItem>;
   cta: NavLinkItem;
   menuOpen: boolean;
+  scrolled: boolean;
   onToggleMenu: () => void;
   onCloseMenu: () => void;
 };
@@ -29,12 +30,13 @@ export function Header({
   items,
   cta,
   menuOpen,
+  scrolled,
   onToggleMenu,
   onCloseMenu,
 }: HeaderProps) {
   return (
     <>
-      <header className="site-header">
+      <header className={cx("site-header", scrolled && "scrolled")}>
         <Container className="site-header__inner">
           <Link to="/" className="site-header__brand" onClick={onCloseMenu}>
             <span className="site-header__name">{siteName}</span>

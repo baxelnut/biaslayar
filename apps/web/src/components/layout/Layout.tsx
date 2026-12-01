@@ -3,7 +3,7 @@ import { Outlet, useLocation } from "react-router-dom";
 // Style
 import "./Layout.css";
 // Hooks
-import { useToasts, useMobileMenu, useScrollToTop } from "@/hooks";
+import { useScrolled, useToasts, useMobileMenu, useScrollToTop } from "@/hooks";
 // Components
 import { ErrorBoundary, Spinner, ToastViewport } from "@/components";
 import { Footer, Header } from "@/components";
@@ -13,6 +13,7 @@ import { SITE, FOOTER_LEGAL, NAV_CTA, NAV_ITEMS } from "@/data";
 export function Layout() {
   const { pathname } = useLocation();
   const menu = useMobileMenu(pathname);
+  const scrolled = useScrolled();
   const { toasts, dismiss } = useToasts();
   useScrollToTop(pathname);
 
@@ -27,20 +28,23 @@ export function Layout() {
         items={NAV_ITEMS}
         cta={NAV_CTA}
         menuOpen={menu.open}
+        scrolled={scrolled}
         onToggleMenu={menu.toggle}
         onCloseMenu={menu.close}
       />
       <main id="main" className="page" tabIndex={-1}>
         <ErrorBoundary resetKey={pathname}>
-          <Suspense
-            fallback={
-              <div className="page-loading">
-                <Spinner label="Memuat halaman" />
-              </div>
-            }
-          >
-            <Outlet />
-          </Suspense>
+          <div key={pathname} className="page-enter">
+            <Suspense
+              fallback={
+                <div className="page-loading">
+                  <Spinner label="Memuat halaman" />
+                </div>
+              }
+            >
+              <Outlet />
+            </Suspense>
+          </div>
         </ErrorBoundary>
       </main>
       <Footer

@@ -1,8 +1,7 @@
 // Style
 import "./InfoCard.css";
 // Components
-import { Card, CardBody } from "./Card";
-import { Kicker } from "@biaslayar/components";
+import { Card, CardBody, Kicker } from "@biaslayar/components";
 // Utils
 import { cx } from "@biaslayar/lib";
 
@@ -22,7 +21,7 @@ type InfoCardProps = {
 
 export function InfoCard({ kicker, title, rows, className }: InfoCardProps) {
   return (
-    <Card className={cx("info-card", className)}>
+    <Card reveal className={cx("info-card", className)}>
       <CardBody>
         {kicker && <Kicker>{kicker}</Kicker>}
         <h3 className="info-card__title">{title}</h3>

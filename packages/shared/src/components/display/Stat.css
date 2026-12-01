@@ -10,6 +10,7 @@
   font-family: var(--font-mono);
   font-size: var(--font-size-2xl);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   line-height: var(--leading-tight);
   color: var(--clr-kicker);
 }

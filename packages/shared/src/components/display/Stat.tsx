@@ -1,5 +1,9 @@
 // Style
 import "./Stat.css";
+// Hooks
+import { useCountUp } from "@biaslayar/hooks";
+// Components
+import { Reveal } from "@biaslayar/components";
 // Utils
 import { cx } from "@biaslayar/lib";
 
@@ -11,13 +15,30 @@ type StatProps = {
 
 const numberFormat = new Intl.NumberFormat("id-ID");
 
+function StatValue({
+  value,
+  active,
+}: {
+  value: number | string;
+  active: boolean;
+}) {
+  const counted = useCountUp(typeof value === "number" ? value : 0, active);
+  return (
+    <p className="stat__value">
+      {typeof value === "number" ? numberFormat.format(counted) : value}
+    </p>
+  );
+}
+
 export function Stat({ value, label, className }: StatProps) {
   return (
-    <div className={cx("stat", className)}>
-      <p className="stat__value">
-        {typeof value === "number" ? numberFormat.format(value) : value}
-      </p>
-      <p className="stat__label">{label}</p>
-    </div>
+    <Reveal className={cx("stat", className)}>
+      {(inView) => (
+        <>
+          <StatValue value={value} active={inView} />
+          <p className="stat__label">{label}</p>
+        </>
+      )}
+    </Reveal>
   );
 }

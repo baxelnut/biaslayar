@@ -1,7 +1,7 @@
 // Style
 import "./SectionHeading.css";
 // Components
-import { Kicker } from "./Kicker";
+import { Reveal, Kicker } from ".";
 // Utils
 import { cx } from "@biaslayar/lib";
 
@@ -23,7 +23,7 @@ export function SectionHeading({
   className,
 }: SectionHeadingProps) {
   return (
-    <div
+    <Reveal
       className={cx(
         "section-header",
         align === "center" && "center",
@@ -33,6 +33,6 @@ export function SectionHeading({
       {eyebrow && <Kicker>{eyebrow}</Kicker>}
       <Tag>{title}</Tag>
       {description && <p className="lede">{description}</p>}
-    </div>
+    </Reveal>
   );
 }

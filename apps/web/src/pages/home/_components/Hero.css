@@ -17,6 +17,27 @@
   gap: var(--space-5);
 }
 
+.hero__copy > * {
+  animation: fade-up var(--duration-slower) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 90ms * var(--motion-scale));
+}
+
+.hero__copy > :nth-child(2) {
+  --i: 1;
+}
+
+.hero__copy > :nth-child(3) {
+  --i: 2;
+}
+
+.hero__copy > :nth-child(4) {
+  --i: 3;
+}
+
+.hero__copy > :nth-child(5) {
+  --i: 4;
+}
+
 .hero__title {
   font-size: clamp(3rem, 1.5rem + 7vw, 7rem);
   line-height: var(--leading-tight);
@@ -37,6 +58,11 @@
   flex-wrap: wrap;
   gap: var(--space-3);
   padding-top: var(--space-2);
+}
+
+.hero .portrait {
+  animation: fade-left var(--duration-slowest) var(--ease-out) both;
+  animation-delay: calc(200ms * var(--motion-scale));
 }
 
 @media (min-width: 60rem) {

@@ -19,7 +19,14 @@
     background-color var(--duration-fast) var(--ease-default),
     color var(--duration-fast) var(--ease-default),
     border-color var(--duration-fast) var(--ease-default),
+    box-shadow var(--duration-base) var(--ease-default),
+    translate var(--duration-base) var(--ease-out),
     transform var(--duration-fast) var(--ease-default);
+}
+
+.btn:not(.ghost):hover:not(:disabled) {
+  translate: 0 -1px;
+  box-shadow: var(--shadow-sm);
 }
 
 .btn:active:not(:disabled) {

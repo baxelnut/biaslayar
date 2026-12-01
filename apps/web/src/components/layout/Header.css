@@ -6,6 +6,28 @@
   background-color: color-mix(in srgb, var(--clr-canvas) 92%, transparent);
   backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--clr-border);
+  transition:
+    background-color var(--duration-base) var(--ease-default),
+    box-shadow var(--duration-base) var(--ease-default);
+}
+
+.site-header.scrolled {
+  background-color: color-mix(in srgb, var(--clr-canvas) 97%, transparent);
+  box-shadow: var(--shadow-sm);
+}
+
+@supports (animation-timeline: scroll()) {
+  .site-header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px 0;
+    height: 3px;
+    background-color: var(--clr-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: scroll-progress linear both;
+    animation-timeline: scroll(root);
+  }
 }
 
 .site-header__inner {
@@ -30,6 +52,11 @@
   letter-spacing: var(--tracking-normal);
   text-transform: uppercase;
   color: var(--clr-ink);
+  transition: color var(--duration-fast) var(--ease-default);
+}
+
+.site-header__brand:hover .site-header__name {
+  color: var(--clr-accent-text);
 }
 
 .site-header__role {
@@ -55,9 +82,8 @@
   display: inline-flex;
   align-items: center;
   padding: var(--space-3) var(--space-3);
-  font-family: var(--font-body);
+  font-family: var(--font-control);
   font-size: var(--font-size-sm);
-  text-transform: uppercase;
   font-weight: 600;
   text-decoration: none;
   color: var(--clr-ink-soft);
@@ -87,7 +113,7 @@
 }
 
 .site-nav__link.is-active {
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .site-header .site-header__cta {
@@ -167,6 +193,31 @@
 .mobile-menu__list {
   display: flex;
   flex-direction: column;
+}
+
+.mobile-menu__list > li {
+  animation: fade-up var(--duration-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * 45ms * var(--motion-scale));
+}
+
+.mobile-menu__list > :nth-child(2) {
+  --i: 1;
+}
+
+.mobile-menu__list > :nth-child(3) {
+  --i: 2;
+}
+
+.mobile-menu__list > :nth-child(4) {
+  --i: 3;
+}
+
+.mobile-menu__list > :nth-child(5) {
+  --i: 4;
+}
+
+.mobile-menu__list > :nth-child(6) {
+  --i: 5;
 }
 
 .mobile-menu__link {

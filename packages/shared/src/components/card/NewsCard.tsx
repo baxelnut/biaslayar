@@ -2,8 +2,8 @@ import { Link } from "react-router-dom";
 // Style
 import "./NewsCard.css";
 // Components
-import { Card, CardBody, CardMedia } from "./Card";
 import { Badge, Skeleton } from "@biaslayar/components";
+import { Card, CardBody, CardMedia } from "@biaslayar/components";
 // Utils
 import { formatDate } from "@biaslayar/lib";
 import { NEWS_KIND_LABEL, type NewsSummary } from "@biaslayar/types";
@@ -14,7 +14,7 @@ type NewsCardProps = {
 
 export function NewsCard({ item }: NewsCardProps) {
   return (
-    <Card as="article" interactive className="news-card">
+    <Card as="article" interactive reveal className="news-card">
       {item.coverUrl && (
         <CardMedia src={item.coverUrl} alt={item.coverAlt ?? ""} />
       )}
