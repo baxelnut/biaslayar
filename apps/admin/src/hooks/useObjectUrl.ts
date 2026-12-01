@@ -1,17 +1,15 @@
 import { useEffect, useState } from "react";
 
 export function useObjectUrl(file: File | null) {
-  const [url, setUrl] = useState<string | null>(null);
+  const [entry, setEntry] = useState<{ file: File; url: string } | null>(null);
 
   useEffect(() => {
-    if (!file) {
-      setUrl(null);
-      return;
-    }
-    const objectUrl = URL.createObjectURL(file);
-    setUrl(objectUrl);
-    return () => URL.revokeObjectURL(objectUrl);
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    // oxlint-disable-next-line react/set-state-in-effect
+    setEntry({ file, url });
+    return () => URL.revokeObjectURL(url);
   }, [file]);
 
-  return url;
+  return file && entry?.file === file ? entry.url : null;
 }

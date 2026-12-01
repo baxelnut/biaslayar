@@ -40,7 +40,7 @@ export function AspirationFilters({
   return (
     <form
       className="aspiration-filters"
-      role="search"
+      aria-label="Filter aspirasi"
       onSubmit={(event) => {
         event.preventDefault();
         onSearch();

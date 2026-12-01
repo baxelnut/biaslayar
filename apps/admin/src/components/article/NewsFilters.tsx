@@ -30,7 +30,7 @@ export function NewsFilters({
       />
       <form
         className="news-filters__search"
-        role="search"
+        aria-label="Cari berita"
         onSubmit={(event) => {
           event.preventDefault();
           onSearch();

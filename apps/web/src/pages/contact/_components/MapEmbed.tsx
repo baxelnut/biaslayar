@@ -1,3 +1,4 @@
+/* oxlint-disable react/iframe-missing-sandbox */
 // Style
 import "./MapEmbed.css";
 

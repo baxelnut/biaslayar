@@ -15,9 +15,8 @@ export function Spinner({
   className,
 }: SpinnerProps) {
   return (
-    <span
+    <output
       className={cx("spinner", size === "sm" && "sm", className)}
-      role="status"
       aria-label={label}
     />
   );

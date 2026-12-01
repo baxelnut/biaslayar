@@ -12,6 +12,8 @@ type FooterProps = {
   legalItems: ReadonlyArray<NavLinkItem>;
 };
 
+const YEAR = new Date().getFullYear();
+
 export function Footer({
   siteName,
   role,
@@ -59,8 +61,7 @@ export function Footer({
 
         <div className="site-footer__bottom">
           <p>
-            &copy; {new Date().getFullYear()} {siteName}. Seluruh hak
-            dilindungi.
+            &copy; {YEAR} {siteName}. Seluruh hak dilindungi.
           </p>
           <p>Situs informasi resmi jabatan publik.</p>
         </div>

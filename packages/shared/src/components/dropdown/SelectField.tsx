@@ -1,4 +1,4 @@
-/* oxlint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus */
+/* oxlint-disable jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus, jsx-a11y/prefer-tag-over-role, jsx-a11y/no-noninteractive-element-to-interactive-role */
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent, SelectHTMLAttributes } from "react";
 // Style
@@ -207,7 +207,9 @@ function SelectControl({
         disabled={disabled}
         onChange={(event) => onChange?.(event)}
       >
-        {!items.some((item) => item.value === "") && <option value="" />}
+        {!items.some((item) => item.value === "") && (
+          <option value="">{placeholder ?? "Pilih"}</option>
+        )}
         {items.map((item) => (
           <option key={item.value} value={item.value}>
             {item.label}

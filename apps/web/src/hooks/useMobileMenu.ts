@@ -1,11 +1,21 @@
 import { useCallback, useEffect, useState } from "react";
 
 export function useMobileMenu(routeKey: string) {
-  const [open, setOpen] = useState(false);
+  const [state, setState] = useState({ open: false, key: routeKey });
+  const open = state.open && state.key === routeKey;
 
-  useEffect(() => {
-    setOpen(false);
-  }, [routeKey]);
+  const close = useCallback(
+    () => setState((current) => ({ ...current, open: false })),
+    [],
+  );
+  const toggle = useCallback(
+    () =>
+      setState((current) => ({
+        key: routeKey,
+        open: !(current.open && current.key === routeKey),
+      })),
+    [routeKey],
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -14,11 +24,11 @@ export function useMobileMenu(routeKey: string) {
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") close();
     };
     const desktop = window.matchMedia("(min-width: 60rem)");
     const onChange = (event: MediaQueryListEvent) => {
-      if (event.matches) setOpen(false);
+      if (event.matches) close();
     };
 
     window.addEventListener("keydown", onKeyDown);
@@ -29,10 +39,7 @@ export function useMobileMenu(routeKey: string) {
       window.removeEventListener("keydown", onKeyDown);
       desktop.removeEventListener("change", onChange);
     };
-  }, [open]);
-
-  const toggle = useCallback(() => setOpen((value) => !value), []);
-  const close = useCallback(() => setOpen(false), []);
+  }, [open, close]);
 
   return { open, toggle, close };
 }

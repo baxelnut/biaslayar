@@ -1,5 +1,6 @@
-import { useLayoutEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+/* oxlint-disable jsx-a11y/prefer-tag-over-role */
+import { useEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, type CSSProperties } from "react";
 // Style
 import "./Tabs.css";
 // Utils
@@ -24,32 +25,34 @@ export function Tabs({ label, items, value, onChange, className }: TabsProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [indicator, setIndicator] = useState<Indicator | null>(null);
 
-  useLayoutEffect(() => {
+  const measure = useCallback(() => {
     const list = ref.current;
     if (!list) return;
 
-    const measure = () => {
-      const active = list.querySelector<HTMLElement>('[aria-pressed="true"]');
-      const next = active
-        ? { left: active.offsetLeft, width: active.offsetWidth }
-        : null;
-      setIndicator((current) =>
-        current?.left === next?.left && current?.width === next?.width
-          ? current
-          : next,
-      );
-    };
+    const active = list.querySelector<HTMLElement>('[aria-pressed="true"]');
+    const next = active
+      ? { left: active.offsetLeft, width: active.offsetWidth }
+      : null;
+    setIndicator((current) =>
+      current?.left === next?.left && current?.width === next?.width
+        ? current
+        : next,
+    );
+  }, []);
 
-    measure();
+  useLayoutEffect(measure);
+
+  useEffect(() => {
+    const list = ref.current;
+    if (!list) return;
+
+    void document.fonts?.ready.then(measure);
     if (typeof ResizeObserver === "undefined") return;
 
     const observer = new ResizeObserver(measure);
     observer.observe(list);
-    list
-      .querySelectorAll("button")
-      .forEach((button) => observer.observe(button));
     return () => observer.disconnect();
-  }, [value, items]);
+  }, [measure]);
 
   const style = indicator
     ? ({

@@ -1,15 +1,15 @@
 import { useEffect, useRef } from "react";
 
 export function useScrollToTop(key: string) {
-  const first = useRef(true);
+  const last = useRef<string | null>(null);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (last.current === key) return;
+    const initial = last.current === null;
+    last.current = key;
 
-    if (first.current) {
-      first.current = false;
-      return;
-    }
-    document.getElementById("main")?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    if (!initial)
+      document.getElementById("main")?.focus({ preventScroll: true });
   }, [key]);
 }
